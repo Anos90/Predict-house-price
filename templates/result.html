@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1d3557, #457b9d);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px 60px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 400px;
+            transition: transform 0.3s ease;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ffcc00;
+            margin-bottom: 30px;
+        }
+        .btn {
+            background: #f1faee;
+            color: #1d3557;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #a8dadc;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="https://www.linkedin.com/in/bhavya-kumawat-843b852b7/" 
+       class="linkedin-btn" 
+       target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" width="20" height="20">
+        LinkedIn
+    </a>
+        {% if resu %}
+        <div class="price">🏠 Predicted Price  {{ resu }} USD</div>
+        {%else %}
+        <div class="price">No result available</div>        
+        {% endif %}
+
+
+        <button class="btn" onclick="window.location.href='/'"> Back </button>
+    </div>
+
+</body>
+</html>

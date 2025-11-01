@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>House Price Predictor</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#6ee7b7; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --maxw:1100px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg) 0%, #051026 100%);color:#e6eef8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .wrap{width:100%;max-width:var(--maxw);display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:start}
+    .hero{padding:36px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:var(--shadow);}
+    h1{margin:0;font-size:28px;line-height:1.05}
+    p.lead{color:var(--muted);margin-top:12px;font-size:15px}
+    .features{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+    .chip{background:var(--glass);padding:10px 14px;border-radius:12px;font-size:13px;color:var(--muted);}
+
+    /* right panel */
+    .panel{padding:22px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:var(--shadow);}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+    .row{display:flex;gap:12px}
+    .input, select{width:100%;padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;font-size:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent),#34d399);color:#022;cursor:pointer;font-weight:600}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+    .small{font-size:13px;color:var(--muted)}
+    .mt{margin-top:14px}
+    .result{margin-top:16px;padding:14px;border-radius:12px;background:rgba(8,14,22,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .price{font-size:22px;font-weight:700;color:var(--accent)}
+
+    /* responsive */
+    @media (max-width:980px){.wrap{grid-template-columns:1fr;}}
+
+    /* footer */
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* file drop */
+    .drop{border:1px dashed rgba(255,255,255,0.04);padding:18px;border-radius:10px;text-align:center;color:var(--muted)}
+  </style>
+</head>
+<body>
+  
+  <div class="wrap">
+    
+    <main class="hero">
+      <a href="https://www.linkedin.com/in/bhavya-kumawat-843b852b7/" 
+       class="linkedin-btn" 
+       target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" width="20" height="20">
+        LinkedIn
+    </a>
+      <h1>House Price Predictor </h1>
+      <p class="lead">Estimate property values using a trained ML model.</p>
+
+      <div class="features">
+        <div class="chip">Features: Bedrooms, Bathrooms, Households </div>
+        <div class="chip">Location-aware</div>
+      </div>
+
+      
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div class="small">Built for demo & learning.</div>
+            
+          <div class="small">© House Price Predictor</div>
+        </div>
+      </footer>
+    </main>
+
+<aside class="panel">
+  <h3 style="margin:0 0 6px 0">Quick Predict</h3>
+  <p class="small">Try a single-property estimate</p>
+
+  <!-- <form method="POST" action = "/res"> -->
+<form method="POST">
+    <div class="mt">
+      <label for="lon">Longitude</label>
+      <input id="lon" name="lon" class="input" type="number" step="any" placeholder="Enter longitude" min="-124.35"  max="-114.31"  required>
+    </div>
+
+    <div class="mt">
+      <label for="lat">Latitude</label>
+      <input id="lat" name="lat" class="input" type="number" step="any" placeholder="Enter latitude" min="32.54" max="41.95"   required>
+    </div>
+
+    <div class="mt">
+      <label for="age">Housing Median Age</label>
+      <input id="age" name="age" class="input" type="number" min="0" placeholder="Enter median age" required>
+    </div>
+
+    <div class="mt">
+      <label for="rooms">Total Rooms</label>
+      <input id="rooms" name="rooms" class="input" type="number" min="0" placeholder="Enter total rooms" required>
+    </div>
+
+    <div class="mt">
+      <label for="beds">Total Bedrooms</label>
+      <input id="beds" name="beds" class="input" type="number" min="0" placeholder="Enter total bedrooms"   required>
+    </div>
+
+    <div class="mt">
+      <label for="pop">Population</label>
+      <input id="pop" name="pop" class="input" type="number" min="0" placeholder="Enter population"  required>
+    </div>
+
+    <div class="mt">
+      <label for="house">Households</label>
+      <input id="house" name="house" class="input" type="number" min="0" placeholder="Enter households"  required>
+    </div>
+
+    <div class="mt">
+      <label for="inc">Median Income</label>
+      <input id="inc" name="inc" class="input" type="number" step="any" min="0" placeholder="Enter median income"  required>
+    </div>
+
+    <div class="mt">
+      <label for="loc">Ocean Proximity</label>
+      <select id="loc" name="loc" class="input" required>
+        <option value="">-- Select proximity --</option>
+        <option value="1H Ocean">1H Ocean</option>
+        <option value="Near Bay">Near Bay</option>
+        <option value="Inland">Inland</option>
+        <option value="Island">Island</option>
+        <option value="Near Ocean">Near Ocean</option>
+      </select>
+    </div> 
+    <br>
+    <div class="button-container">
+  <button class="btn predict-btn" type="submit">🔮 Predict</button>
+  <button class="btn clear-btn" type="reset">🧹 Clear</button>
+</div>
+
+  </form>
+  
+</aside>
+
+  <script>
+  const clearBtn = document.getElementById('clearBtn');
+
+  clearBtn.addEventListener('click', (e) => {
+    e.preventDefault(); 
+
+    document.getElementById('lon').value = '';
+    document.getElementById('lat').value = '';
+    document.getElementById('age').value = '';
+    document.getElementById('rooms').value = '';
+    document.getElementById('beds').value = '';
+    document.getElementById('pop').value = '';
+    document.getElementById('house').value = '';
+    document.getElementById('inc').value = '';
+    document.getElementById('loc').value = '';
+    document.getElementById('res').value = '';
+
+  });
+</script>
+
+</body>
+</html>
